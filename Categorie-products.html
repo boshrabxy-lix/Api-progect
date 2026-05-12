@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>API Show projects page</title>
+    <title>Categories page</title>
 
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
@@ -21,7 +21,9 @@
     <header>
         <nav class="navbar navbar-expand-lg bg-info  bg-opacity-50">
             <div class="container">
-                <a class="navbar-brand" href="#">Shop products</a>
+                <a class="navbar-brand" href="#">
+                    <img src="./assets/img/logo-tra.webp" width="60px" />
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">
@@ -33,7 +35,10 @@
                             <a class="nav-link active" aria-current="page" href="index.html">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="./index.html">Categories</a>
+                            <a class="nav-link" href="./assets/js/all-products.js">All products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="./index.html">best sale</a>
                         </li>
                     </ul>
                     <form class="d-flex" role="search">
@@ -48,26 +53,33 @@
 
 
     <main>
+        <section class="sort-btn text-info">
+            <a href="./Categorie-products.html"
+                class="dropdown-divider btn a-style btn-info bg-opacity-25 d-flex align-items-center tify-content-center flex-wrap w-25 justify-content-around align-self-center ">
+                Sort by</a>
+
+        </section>
+
         <section>
             <div>
-                <h2 class="errorclass d-none">Error</h2>
+                <h2 class=" errorclass d-none">Error</h2>
             </div>
 
-            <div class="text-center">
+            <div class="d-flex justify-content-center align-items-center h-100 w-100 ">
                 <div class="spinner-border loader bg-light" role="status">
-                    <span class="visually-hidden ">Loading...</span>
+                    <span class="visually-hidden">Loading...</span>
                 </div>
             </div>
         </section>
 
 
+
         <section>
             <div class="container">
                 <div class="products">
-                        <div class="row">
+                    <div class="row">
 
 
-                        </div>
                     </div>
                 </div>
             </div>
@@ -77,23 +89,23 @@
         <section>
             <div class="container">
                 <nav aria-label="Page navigation example">
-                    <ul class="pagination">
-
-
+                    <ul class="pagination justify-content-center">
+                        
                     </ul>
                 </nav>
             </div>
         </section>
 
+
         <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-
-
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-            crossorigin="anonymous"></script>
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+            </script>
 
+        <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+        <script src="./assets/js/sort.js"></script>
         <script src="./assets/js/categorie-products.js"></script>
-
 </body>
 
 </html>

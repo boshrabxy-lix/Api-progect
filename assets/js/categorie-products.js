@@ -4,7 +4,7 @@ let page = parseInt(params.get("page")) || 1;
 
 const getProducts = async (page) => {
     try {
-        const skip = (page - 1) * 10;
+        const skip = (page - 1) * 12;
         const response = await axios.get(`https://dummyjson.com/products/category/${category}?limit=10&skip=${skip}`);
 
         if (response.status == 200) {
@@ -16,16 +16,16 @@ const getProducts = async (page) => {
     }
 };
 getProducts();
-const displayProducts = async (page = 1) => {
+
+const displayProducts = async (Page = 1) => {
     try {
-        const result = await getProducts(page);
-        const numberofpages = Math.ceil(result.total / 10);
+        const result = await getProducts(Page);
+        const numberofpages = Math.ceil(result.total / 12);
         const products = result.products.map((product) => {
             return `
    
 <div class="col-md-4 col-lg-3 mb-4 mt-4">
-     <div class="show-products">
-
+     <a href="./details.html?id=${product.id}" class="show-products">
     <div class="card h-100 text-center p-5 ">
      <div class="d-flex justify-content-center align-items-center" style="height:200px;">
         <img src="${product.thumbnail}" 
@@ -40,15 +40,14 @@ const displayProducts = async (page = 1) => {
        <p class="text-warning mb-0">⭐ ${product.rating}</p>
       </div>
         </div>
-  </div>
+  </a>
 </div>
-
     `
         }).join(' ');
         document.querySelector(".products .row").innerHTML = products;
 
         let paginationLink = ``;
-        if (page > 1) {
+        if (Page > 1) {
             paginationLink = `<li class="page-item"><button class="page-link" onclick=displayProducts(${page - 1})>Previous</button></li>`;
 
         } else {
@@ -60,7 +59,7 @@ const displayProducts = async (page = 1) => {
         }
 
         paginationLink += ``;
-        if (page > numberofpages) {
+        if (Page > numberofpages) {
             paginationLink += `<li class="page-item"><button class="page-link" onclick=displayProducts(${page + 1})>Next</button></li>`;
         } else {
             paginationLink += `<li class="page-item"><button class="page-link" disabled>Next</button></li>`;
@@ -74,4 +73,4 @@ const displayProducts = async (page = 1) => {
         document.querySelector(".loader").classList.add('d-none');
     }
 };
-displayProducts();
+displayProducts(page);

@@ -1,0 +1,78 @@
+.loader {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(165deg,
+      rgba(255, 255, 255, 1) 0%,
+      rgb(220, 220, 220) 40%,
+      rgb(170, 170, 170) 98%,
+      rgb(10, 10, 10) 100%);
+  border-radius: 50%;
+  position: relative;
+  left: 0;
+  right: 0;
+  top: 300px;
+  bottom: 0;
+}
+
+.loader:before {
+  position: absolute;
+  content: "";
+  width: 59%;
+  height: 50%;
+  border-radius: 50%;
+  border-bottom: 0 solid #ffffff05;
+  box-shadow: 0 -10px 20px 20px #ffffff40 inset,
+    0 -5px 15px 10px #ffffff50 inset, 0 -2px 5px #ffffff80 inset,
+    0 -3px 2px #ffffffbb inset, 0 2px 0px #ffffff, 0 2px 3px #ffffff,
+    0 5px 5px #ffffff90, 0 10px 15px #ffffff60, 0 10px 20px 20px #ffffff40;
+  filter: blur(3px);
+  animation: 2s rotate linear infinite;
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg)
+  }
+}
+
+.sort-section {
+  background-color: rgba(13, 202, 240, 0.1);
+  /* لون خفيف جداً وهادئ */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  height: 70px;
+}
+
+.btn-sort {
+  background-color: #ffffff;
+  color: #333;
+  border: 1px solid #ddd;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-weight: 500;
+  transition: all 0.5s ease;
+}
+
+.btn-sort:hover {
+  background-color: #0dcaf08a;
+  color: white;
+  border-color: #0dcaf0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(13, 202, 240, 0.3);
+}
+
+.dropdown-menu {
+  border-radius: 12px;
+  padding: 8px;
+  margin-top: 10px !important;
+}
+
+.dropdown-item {
+  border-radius: 6px;
+  padding: 8px 15px;
+  transition: 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(13, 202, 240, 0.1);
+  color: #0dcaf0a2;
+}
