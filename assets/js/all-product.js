@@ -50,20 +50,20 @@ const displayProducts = async (page = 1, sortBy = currentSortBy, order = current
 
         let paginationLink = ``;
         if (page > 1) {
-            paginationLink += `<li class="page-item"><button class="page-link" onclick="displayProducts(${page -1 },'${currentSortBy}', '${currentOrder})">Previous</button></li>`;
+            paginationLink += `<li class="page-item"><button class="page-link" onclick="displayProducts(${page -1 },'${currentSortBy}', '${currentOrder}')">Previous</button></li>`;
         } else {
             paginationLink += `<li class="page-item disabled"><button class="page-link">Previous</button></li>`;
         }
 
         for (let i = 1; i <= numberOfPages; i++) {
             paginationLink += `<li class="page-item ${i === page ? 'active' : ''}">
-                <button class="page-link" onclick="displayProducts(${i}, '${currentSortBy}', '${currentOrder})">${i}</button>
+                <button class="page-link" onclick="displayProducts(${i}, '${currentSortBy}', '${currentOrder}')">${i}</button>
             </li>`;
         }
 
         paginationLink += ``;
         if (page < numberOfPages) {
-            paginationLink += `<li class="page-item"><button class="page-link" onclick="displayProducts(${page + 1} , '${currentSortBy}', '${currentOrder})">Next</button></li>`;
+            paginationLink += `<li class="page-item"><button class="page-link" onclick="displayProducts(${page + 1} , '${currentSortBy}', '${currentOrder}')">Next</button></li>`;
         } else {
             paginationLink += `<li class="page-item disabled"><button class="page-link">Next</button></li>`;
         }
