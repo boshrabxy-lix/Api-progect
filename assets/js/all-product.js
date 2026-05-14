@@ -79,7 +79,6 @@ const displayProducts = async (page = 1, sortBy = currentSortBy, order = current
 displayProducts(page);
 
 
-
 const changeSort = (sortBy, order) => {
     // نرجع للصفحة رقم 1 عند تغيير الترتيب
     displayProducts(1, sortBy, order);
